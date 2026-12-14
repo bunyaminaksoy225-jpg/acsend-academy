@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101113">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Acsend Academy">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Acsend Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#0d0f11;--panel:#171a1e;--panel2:#20242a;--line:#30363e;--text:#f2f3f4;--muted:#a4abb4;--gold:#d6b56d;--green:#8fbd9b;--red:#d88c82}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#24221b 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:28px 20px 16px;max-width:850px;margin:auto} .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.19em;font-weight:800}h1{font-size:clamp(30px,8vw,44px);line-height:1.05;margin:8px 0}h2{font-size:21px;margin:0 0 12px}h3{font-size:16px;margin:0 0 7px}.sub,.muted{color:var(--muted)}.sub{margin:8px 0 0}
+main{max-width:850px;margin:auto;padding:0 14px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0 18px}.stat,.card{background:linear-gradient(145deg,var(--panel),#141619);border:1px solid var(--line);border-radius:17px;padding:15px}.stat strong{display:block;font-size:25px;color:var(--gold)}.stat span{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 13px;position:sticky;top:0;background:#0d0f11ed;z-index:4}nav button{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:999px}nav button.active{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:800}
+section{display:none;margin:8px 0 18px}section.active{display:block}.card{margin:10px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;color:var(--gold);border:1px solid #665633;padding:3px 8px;border-radius:999px}
+.check{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid #2a2e34}.check:last-child{border:0}.check input{width:21px;height:21px;accent-color:var(--gold);flex:none;margin-top:2px}.check b{display:block}.check small{display:block;color:var(--muted);margin-top:2px}
+button,.btn{cursor:pointer;font:inherit}.action{border:0;border-radius:12px;padding:12px 15px;background:var(--gold);color:#171717;font-weight:800}.secondary{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--panel2);color:var(--text)}
+.progress{height:9px;background:#30343a;border-radius:20px;overflow:hidden;margin:10px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .2s}
+ul{padding-left:20px;margin:8px 0;color:#d7dbe0}li{margin:6px 0}.tip{border-left:3px solid var(--gold);padding:9px 12px;background:#211f19;border-radius:0 10px 10px 0;color:#e8dfc9;margin:10px 0}
+input[type=text],textarea{width:100%;background:#101215;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px;font:inherit}textarea{min-height:75px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:15px}
+@media(min-width:650px){main{padding:0 22px 60px}.stats{gap:14px}.card{padding:19px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">YOUR PERSONAL DEVELOPMENT SYSTEM</div>
+ <h1>ACSEND <span style="color:var(--gold)">ACADEMY</span></h1>
+ <p class="sub">Build good habits. Look after yourself. Grow at your own pace.</p>
+ <div class="stats">
+  <div class="stat"><strong id="streak">0</strong><span>Current streak 🔥</span></div>
+  <div class="stat"><strong id="best">0</strong><span>Personal best</span></div>
+  <div class="stat"><strong id="done">0%</strong><span>Today's habits</span></div>
+ </div>
+ <div class="progress"><div id="bar"></div></div>
+ <div class="muted" id="dateLine" style="font-size:12px"></div>
+</header>
+<main>
+<nav>
+ <button class="active" data-tab="today">Today</button><button data-tab="guide">Full guide</button><button data-tab="plan">Weekly plan</button><button data-tab="progress">Progress</button>
+</nav>
+<section id="today" class="active">
+ <div class="card">
+  <div class="row"><h2>Daily checklist</h2><span class="pill">RESET EACH DAY</span></div>
+  <p class="muted">Tick habits as you complete them. Your day counts toward your streak when every core habit is checked.</p>
+  <div id="habits"></div>
+  <div class="row" style="margin-top:13px"><span class="muted" id="countText">0 of 9 complete</span><button class="secondary" id="resetBtn">Untick all</button></div>
+ </div>
+ <div class="card">
+  <h2>Daily intention</h2><label class="muted" for="intention">One thing I want to do well today</label>
+  <input id="intention" type="text" maxlength="120" placeholder="e.g. Finish homework before gaming">
+  <p class="muted" style="font-size:12px">Saved on this device.</p>
+ </div>
+ <div class="tip">Consistency beats perfection. If you miss a day, restart calmly — no punishment and no extreme catch-up routines.</div>
+</section>
+<section id="guide">
+ <div class="card"><h2>01 · Skin & face care</h2>
+  <h3>Simple morning routine</h3><ul><li>Wash with a gentle cleanser, or rinse with water if your skin is dry.</li><li>Use a light, non-comedogenic moisturiser.</li><li>Apply broad-spectrum SPF 30+; reapply when outdoors for extended periods.</li></ul>
+  <h3>Evening routine</h3><ul><li>Gently cleanse to remove sunscreen, sweat and dirt.</li><li>Moisturise. Avoid harsh scrubs and picking spots.</li><li>Introduce only one new product at a time; stop if it irritates.</li></ul>
+  <p class="muted">Acne is common, not a personal failing. Ask a pharmacist, GP or trusted adult for help if it is painful, scarring or affecting confidence.</p>
+ </div>
+ <div class="card"><h2>02 · Hair & grooming</h2><ul><li>Choose a haircut that works with your natural texture and is easy to maintain.</li><li>Wash according to scalp oiliness and activity; conditioner mainly on lengths/ends.</li><li>Keep nails clean and trimmed; use lip balm if lips feel dry.</li><li>If you shave, use a clean razor and gentle technique; don't share blades.</li><li>Brush twice daily with fluoride toothpaste and clean between teeth daily.</li></ul></div>
+ <div class="card"><h2>03 · Scent & hygiene</h2><ul><li>Shower regularly and after sweaty activity; wash armpits, feet and skin folds gently.</li><li>Use deodorant; antiperspirant can help reduce sweat. Apply as its label directs.</li><li>Wear clean socks and underwear daily; let shoes dry between wears.</li><li>Use fragrance lightly on clean skin or clothing according to the label. One or two sprays is plenty to start.</li><li>Never use fragrance to cover poor hygiene; avoid spraying near eyes or irritated skin.</li><li>Wash towels regularly and change bedding about weekly, more often if needed.</li></ul>
+  <p class="muted">You do not need an expensive fragrance collection. A clean, subtle scent is enough.</p></div>
+ <div class="card"><h2>04 · Fitness & physical wellbeing</h2><ul><li>Aim for enjoyable daily movement: walking, cycling, sports, dancing or play.</li><li>Include age-appropriate strength activity with good technique and recovery; ask a qualified coach or trusted adult if learning new lifts.</li><li>Warm up, use manageable resistance and stop if you feel pain, dizziness or unwell.</li><li>Take rest days. Progress is built through recovery as well as activity.</li><li>Focus on strength, energy, skills and health — not trying to force a particular body shape.</li></ul>
+  <div class="tip">For ages 5–17, public-health guidance recommends an average of at least 60 minutes of moderate-to-vigorous activity per day across the week. It can be accumulated through different activities.</div>
+ </div>
+ <div class="card"><h2>05 · Food, hydration & growth</h2><ul><li>Eat regular, varied meals: include carbohydrates, protein, fruit/vegetables and sources of healthy fats.</li><li>Include calcium-rich foods and vitamin-D sources for bone health; follow UK guidance on vitamin D supplements with a parent/carer or pharmacist.</li><li>Drink water regularly, especially during exercise and warm weather.</li><li>Do not skip meals, crash diet, count every calorie or use supplements to chase hormones or appearance.</li><li>Food supports growth, concentration, mood, sport and recovery.</li></ul></div>
+ <div class="card"><h2>06 · Sleep & recovery</h2><ul><li>Teenagers generally need 8–10 hours of sleep each night.</li><li>Keep a fairly consistent wake time and wind-down routine.</li><li>Dim screens and bright lights before bed; keep your room comfortable and quiet.</li><li>If waking at 7:30 AM and aiming for 9 hours, aim to be asleep by 10:30 PM. Get ready for bed earlier.</li></ul></div>
+ <div class="card"><h2>07 · Clothes & personal style</h2><ul><li>Wear clean clothes that fit comfortably and let you move freely.</li><li>Build simple combinations around a few colours you enjoy.</li><li>Keep shoes clean and clothes in good repair.</li><li>Dress for the weather, setting and your own taste — trends are optional.</li></ul></div>
+ <div class="card"><h2>08 · Confidence & mindset</h2><ul><li>Stand comfortably, make natural eye contact and speak clearly.</li><li>Practise good manners, listening and keeping commitments.</li><li>Spend time on hobbies, friendships, learning and things you enjoy.</li><li>Limit comparison-heavy social media if it affects your mood.</li><li>Track actions you control, not ratings, likes or other people's opinions.</li></ul></div>
+ <div class="card"><h2>09 · School & organisation</h2><ul><li>Write down the three most important tasks for the day.</li><li>Use focused study blocks with short breaks.</li><li>Pack your bag and choose clothes the night before.</li><li>Keep your space reasonably tidy; a 5-minute reset is enough.</li></ul></div>
+ <div class="card"><h2>10 · Keep it safe</h2><ul><li>Avoid steroids, testosterone boosters, fat burners, unverified supplements and extreme routines.</li><li>Never train through pain or sacrifice sleep for appearance goals.</li><li>Ask a parent/carer, pharmacist, GP or qualified professional when you need personal health advice.</li></ul></div>
+</section>
+<section id="plan">
+ <div class="card"><h2>Your balanced week</h2><p class="muted">A flexible template, not a test. Adapt around school, sport, family and energy.</p>
+ <h3>Monday · Strength skills</h3><p>Age-appropriate full-body strength practice, technique first, plus easy walking.</p>
+ <h3>Tuesday · Cardio you enjoy</h3><p>Football, cycling, swimming, brisk walking or another activity you like.</p>
+ <h3>Wednesday · Recovery & mobility</h3><p>Gentle movement, stretching if comfortable, and time for hobbies.</p>
+ <h3>Thursday · Strength skills</h3><p>Repeat a balanced strength session with controlled movements and rest between sets.</p>
+ <h3>Friday · Fun movement</h3><p>Sport, a walk with friends or another enjoyable activity.</p>
+ <h3>Saturday · Outdoor / active day</h3><p>Choose something enjoyable; keep intensity flexible.</p>
+ <h3>Sunday · Reset</h3><p>Rest, prepare for school, tidy your space and review the week.</p>
+ <p class="muted">This is a general framework, not a personalised medical or coaching prescription. Technique, supervision and recovery matter more than heavy weights.</p></div>
+ <div class="card"><h2>Simple morning routine</h2><ol><li>Get up and open the curtains.</li><li>Drink some water and wash.</li><li>Skincare, deodorant and get dressed.</li><li>Eat breakfast and check your school bag.</li></ol></div>
+ <div class="card"><h2>Simple evening routine</h2><ol><li>Prepare tomorrow's essentials.</li><li>Brush teeth and complete skincare.</li><li>Put your phone aside and wind down.</li><li>Give yourself enough time for 8–10 hours of sleep.</li></ol></div>
+</section>
+<section id="progress">
+ <div class="card"><h2>Streak rules</h2><ul><li>Complete all nine daily habits to earn that day's streak.</li><li>Streaks are based on local calendar days.</li><li>Missing a day resets the current streak, but never erases your personal best.</li><li>Rest and recovery are part of the plan. The activity habit can be gentle movement or a planned rest day.</li></ul>
+ <div class="row"><span>Current streak</span><strong id="streak2">0 days</strong></div><div class="row"><span>Best streak</span><strong id="best2">0 days</strong></div><div class="row"><span>Days completed</span><strong id="total">0</strong></div>
+ <button class="secondary" id="exportBtn" style="margin-top:14px">Export my progress</button>
+ <p class="muted" style="font-size:12px">Your checklist and streak are stored locally in this browser. Clearing website data or changing browsers may erase them. Export a backup occasionally.</p></div>
+ <div class="card"><h2>Weekly reflection</h2><label class="muted">What went well?</label><textarea id="wentWell" placeholder="Write a small win..."></textarea><label class="muted">What would I like to improve?</label><textarea id="improve" placeholder="Choose one realistic adjustment..."></textarea><button class="action" id="saveReflection" style="margin-top:10px">Save reflection</button><span class="muted" id="savedMsg" style="margin-left:8px"></span></div>
+</section>
+<footer>ACSEND ACADEMY · HEALTHY HABITS, NOT PERFECTION</footer>
+</main>
+<script>
+const habits=[
+ ["Wake up on schedule","Get up at a consistent time; no need for perfection."],
+ ["Morning hygiene","Wash, deodorant, teeth and get dressed."],
+ ["Skincare & SPF","Gentle routine; SPF 30+ when going outdoors."],
+ ["Eat regular meals","Have varied meals and enough food for growth."],
+ ["Hydrate","Drink water regularly throughout the day."],
+ ["Move or recover","Enjoy movement, sport or a planned recovery day."],
+ ["Learning & priorities","Make progress on schoolwork or a useful skill."],
+ ["Evening hygiene","Brush teeth, cleanse if needed and prepare for tomorrow."],
+ ["Sleep routine","Wind down in time for 8–10 hours of sleep."]
+];
+const key="acsendAcademyV1",today=()=>new Date().toLocaleDateString("en-CA");
+let data=JSON.parse(localStorage.getItem(key)||'{"days":{},"best":0,"reflection":{}}');
+function save(){localStorage.setItem(key,JSON.stringify(data));render()}
+function current(){let n=0,d=new Date();while(true){let k=new Date(d).toLocaleDateString("en-CA");if(data.days[k]?.every(Boolean)){n++;d.setDate(d.getDate()-1)}else break}return n}
+function render(){
+ let k=today();if(!data.days[k])data.days[k]=Array(habits.length).fill(false);
+ const list=document.getElementById("habits");list.innerHTML="";
+ habits.forEach((h,i)=>{let lab=document.createElement("label");lab.className="check";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!data.days[k][i];cb.addEventListener("change",()=>{data.days[k][i]=cb.checked;if(data.days[k].every(Boolean)){let s=current();data.best=Math.max(data.best,s)}save()});let div=document.createElement("span");let b=document.createElement("b");b.textContent=h[0];let sm=document.createElement("small");sm.textContent=h[1];div.append(b,sm);lab.append(cb,div);list.append(lab)});
+ let count=data.days[k].filter(Boolean).length,st=current(),best=data.best||0;document.getElementById("done").textContent=Math.round(count/habits.length*100)+"%";document.getElementById("bar").style.width=(count/habits.length*100)+"%";document.getElementById("countText").textContent=count+" of "+habits.length+" complete";document.getElementById("streak").textContent=st;document.getElementById("best").textContent=best;document.getElementById("streak2").textContent=st+" days";document.getElementById("best2").textContent=best+" days";document.getElementById("total").textContent=Object.values(data.days).filter(a=>a.every(Boolean)).length;document.getElementById("dateLine").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+ document.getElementById("intention").value=data.intention||"";
+ document.getElementById("wentWell").value=data.reflection.wentWell||"";document.getElementById("improve").value=data.reflection.improve||"";
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===b.dataset.tab))}));
+document.getElementById("resetBtn").onclick=()=>{if(confirm("Untick today's habits? This will remove today's completion.")){data.days[today()]=Array(habits.length).fill(false);save()}};
+document.getElementById("intention").onchange=e=>{data.intention=e.target.value;localStorage.setItem(key,JSON.stringify(data))};
+document.getElementById("saveReflection").onclick=()=>{data.reflection={wentWell:document.getElementById("wentWell").value,improve:document.getElementById("improve").value};localStorage.setItem(key,JSON.stringify(data));document.getElementById("savedMsg").textContent="Saved"};
+document.getElementById("exportBtn").onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="acsend-academy-progress.json";a.click();URL.revokeObjectURL(a.href)};
+render();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
